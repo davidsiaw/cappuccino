@@ -59,8 +59,8 @@
 
 var A3ColorActiveText   = [A3CPColorActiveText cssString],
     A3ColorInactiveText = [A3CPColorInactiveText cssString],
-    A3ColorWhite        = [[CPColor whiteColor] cssString],
-    A3ColorBlack        = [[CPColor blackColor] cssString];
+    A3ColorWhite        = [[CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1] cssString],
+    A3ColorBlack        = [[CPColor colorWithRed:90/255.0 green:90/255.0 blue:90/255.0 alpha:1] cssString];
 
 // SVGs
     var svgArrowDown    = "url('data:image/svg+xml;charset=utf-8;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNyAxMEwxMiAxNUwxNyAxMEg3WiIgZmlsbD0iIzQ1NDU0NSIvPgo8L3N2Zz4=')",
@@ -101,13 +101,13 @@ var themedButtonValues                      = nil,
     themedRadioButtonValues                 = nil,
 
 // Text Colors
-    regularTextColor                = [CPColor colorWithCalibratedWhite:79.0 / 255.0 alpha:1.0],
+    regularTextColor                = [CPColor colorWithCalibratedWhite:70/255.0 alpha:1],
     regularTextShadowColor          = [CPColor colorWithCalibratedWhite:1.0 alpha:0.2],
-    regularDisabledTextColor        = [CPColor colorWithCalibratedWhite:79.0 / 255.0 alpha:0.6],
+    regularDisabledTextColor        = [CPColor colorWithCalibratedWhite:255/255.0 alpha:0.6],
     regularDisabledTextShadowColor  = [CPColor colorWithCalibratedWhite:240.0 / 255.0 alpha:0.6],
 
-    defaultTextColor                = [CPColor whiteColor],
-    defaultTextShadowColor          = [CPColor colorWithCalibratedWhite:0.0 alpha:0.3],
+    defaultTextColor                = [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1],
+    defaultTextShadowColor          = [CPColor colorWithCalibratedWhite:255/255.0 alpha:0.3],
     defaultDisabledTextColor        = regularDisabledTextColor,
     defaultDisabledTextShadowColor  = regularDisabledTextShadowColor,
 
@@ -223,8 +223,8 @@ var themedButtonValues                      = nil,
     [
      [@"alternate-selected-control-color",        [[CPColor alloc] _initWithRGBA:[0.22, 0.46, 0.84, 1.0]]],
      [@"secondary-selected-control-color",        [[CPColor alloc] _initWithRGBA:[0.83, 0.83, 0.83, 1.0]]],
-     [@"selected-text-background-color",          [CPColor colorWithHexString:"99CCFF"]],
-     [@"selected-text-inactive-background-color", [CPColor colorWithHexString:"CCCCCC"]]
+     [@"selected-text-background-color",          [CPColor colorWithHexString:"4886CA"]],
+     [@"selected-text-inactive-background-color", [CPColor colorWithHexString:"252525"]]
     ];
 
     [self registerThemeValues:themedColorValues forObject:color];
@@ -1199,7 +1199,7 @@ var themedButtonValues                      = nil,
     // Helper for Separator Styling (ensures consistency across states)
     separatorCSS = function(rightOffset) {
         return @{
-            @"background-color": @"rgb(225,225,225)",
+            @"background-color": @"rgb(32,32,32)",
             @"bottom": @"3px",
             @"content": @"''",
             @"position": @"absolute",
@@ -1658,7 +1658,7 @@ var themedButtonValues                      = nil,
                                                        @"box-sizing": @"border-box"
                                                        }
                                     beforeDictionary:@{
-                                                       @"background-color": @"rgb(225,225,225)",
+                                                       @"background-color": @"rgb(32,32,32)",
                                                        @"bottom": @"3px",
                                                        @"content": @"''",
                                                        @"position": @"absolute",
@@ -1677,7 +1677,7 @@ var themedButtonValues                      = nil,
                                                              @"box-sizing": @"border-box"
                                                              }
                                           beforeDictionary:@{
-                                                             @"background-color": @"rgb(225,225,225)",
+                                                             @"background-color": @"rgb(32,32,32)",
                                                              @"bottom": @"3px",
                                                              @"content": @"''",
                                                              @"position": @"absolute",
@@ -1707,7 +1707,7 @@ var themedButtonValues                      = nil,
                                                                   @"background-color": A3ColorBackgroundInactive
                                                                   }
                                                beforeDictionary:@{
-                                                                  @"background-color": @"rgb(225,225,225)",
+                                                                  @"background-color": @"rgb(32,32,32)",
                                                                   @"bottom": @"3px",
                                                                   @"content": @"''",
                                                                   @"position": @"absolute",
@@ -1730,7 +1730,7 @@ var themedButtonValues                      = nil,
                                                             @"box-sizing": @"border-box"
                                                             }
                                          beforeDictionary:@{
-                                                            @"background-color": @"rgb(225,225,225)",
+                                                            @"background-color": @"rgb(32,32,32)",
                                                             @"bottom": @"3px",
                                                             @"content": @"''",
                                                             @"position": @"absolute",
@@ -1749,7 +1749,7 @@ var themedButtonValues                      = nil,
                                                                   @"box-sizing": @"border-box"
                                                                   }
                                                beforeDictionary:@{
-                                                                  @"background-color": @"rgb(225,225,225)",
+                                                                  @"background-color": @"rgb(32,32,32)",
                                                                   @"bottom": @"3px",
                                                                   @"content": @"''",
                                                                   @"position": @"absolute",
@@ -1779,7 +1779,7 @@ var themedButtonValues                      = nil,
                                                                        @"background-color": A3ColorBackgroundInactive
                                                                        }
                                                     beforeDictionary:@{
-                                                                       @"background-color": @"rgb(225,225,225)",
+                                                                       @"background-color": @"rgb(32,32,32)",
                                                                        @"bottom": @"3px",
                                                                        @"content": @"''",
                                                                        @"position": @"absolute",
@@ -1802,7 +1802,7 @@ var themedButtonValues                      = nil,
                                                            @"box-sizing": @"border-box"
                                                            }
                                         beforeDictionary:@{
-                                                           @"background-color": @"rgb(225,225,225)",
+                                                           @"background-color": @"rgb(32,32,32)",
                                                            @"bottom": @"2px",
                                                            @"content": @"''",
                                                            @"position": @"absolute",
@@ -1821,7 +1821,7 @@ var themedButtonValues                      = nil,
                                                                  @"box-sizing": @"border-box"
                                                                  }
                                               beforeDictionary:@{
-                                                                 @"background-color": @"rgb(225,225,225)",
+                                                                 @"background-color": @"rgb(32,32,32)",
                                                                  @"bottom": @"2px",
                                                                  @"content": @"''",
                                                                  @"position": @"absolute",
@@ -1851,7 +1851,7 @@ var themedButtonValues                      = nil,
                                                                       @"background-color": A3ColorBackgroundInactive
                                                                       }
                                                    beforeDictionary:@{
-                                                                      @"background-color": @"rgb(225,225,225)",
+                                                                      @"background-color": @"rgb(32,32,32)",
                                                                       @"bottom": @"2px",
                                                                       @"content": @"''",
                                                                       @"position": @"absolute",
@@ -2646,8 +2646,8 @@ var themedButtonValues                      = nil,
      [@"bezel-inset",        CGInsetMake(0.0, 1.0, 0.0, 5.0),                            [CPThemeStateTableDataView, CPThemeStateEditable, CPThemeStateEditing]],
      [@"bezel-inset",        CGInsetMake(0.0, 1.0, 0.0, 5.0),                            [CPThemeStateTableDataView, CPThemeStateEditable]],
 
-     [@"text-color",         [CPColor colorWithCalibratedWhite:125.0 / 255.0 alpha:1.0], [CPThemeStateTableDataView, CPThemeStateGroupRow]],
-     [@"text-color",         [CPColor whiteColor],                                       [CPThemeStateTableDataView, CPThemeStateGroupRow, CPThemeStateSelectedDataView, CPThemeStateFirstResponder, CPThemeStateKeyWindow]],
+     [@"text-color",         [CPColor colorWithCalibratedWhite:58/255.0 alpha:1], [CPThemeStateTableDataView, CPThemeStateGroupRow]],
+     [@"text-color",         [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1],                                       [CPThemeStateTableDataView, CPThemeStateGroupRow, CPThemeStateSelectedDataView, CPThemeStateFirstResponder, CPThemeStateKeyWindow]],
      [@"text-shadow-color",  [CPColor whiteColor],                                       [CPThemeStateTableDataView, CPThemeStateGroupRow]],
      [@"text-shadow-offset", CGSizeMake(0, 1),                                           [CPThemeStateTableDataView, CPThemeStateGroupRow]],
      [@"text-shadow-color",  [CPColor colorWithCalibratedWhite:0.0 alpha:0.6],           [CPThemeStateTableDataView, CPThemeStateGroupRow, CPThemeStateSelectedDataView, CPThemeStateFirstResponder, CPThemeStateKeyWindow]],
@@ -2820,7 +2820,7 @@ var themedButtonValues                      = nil,
     imageCancel = [CPImage imageWithCSSDictionary:@{
         "-webkit-mask-image": svgCancel,
         "mask-image": svgCancel,
-        "background-color": "#888888",
+        "background-color": "#373737",
         "-webkit-mask-size": "contain", "mask-size": "contain",
         "-webkit-mask-repeat": "no-repeat", "mask-repeat": "no-repeat",
         "-webkit-mask-position": "center", "mask-position": "center"
@@ -3456,7 +3456,7 @@ var themedButtonValues                      = nil,
     // --- CLOCK FACE ---
     clockSize = CGSizeMake(120, 120),
     clockImageColor = [CPColor colorWithCSSDictionary:@{
-                                                        @"background": @"rgb(255,255,255)",
+                                                        @"background": @"rgb(24,24,24)",
                                                         @"border-radius": @"50%",
                                                         @"border-color": @"rgba(0,0,0,0)",
                                                         @"border-style": @"solid",
@@ -3465,7 +3465,7 @@ var themedButtonValues                      = nil,
                                                         }],
 
     borderedClockImageColor = [CPColor colorWithCSSDictionary:@{
-                                                                @"background": @"rgb(255,255,255)",
+                                                                @"background": @"rgb(24,24,24)",
                                                                 @"border-radius": @"50%",
                                                                 @"border-color": A3ColorActiveBorder,
                                                                 @"border-style": @"solid",
@@ -3588,13 +3588,13 @@ var themedButtonValues                      = nil,
      [@"title-text-color",           A3CPColorCalendarTitle],
      [@"title-font",                 [CPFont boldSystemFontOfSize:12.0]],
 
-     [@"title-text-color",           [CPColor colorWithCalibratedRed:79.0 / 255.0 green:79.0 / 255.0 blue:79.0 / 255.0 alpha:0.5],       CPThemeStateDisabled],
+     [@"title-text-color",           [CPColor colorWithCalibratedRed:255/255.0 green:255/255.0 blue:255/255.0 alpha:0.5],       CPThemeStateDisabled],
      [@"title-font",                 [CPFont boldSystemFontOfSize:12.0],                                                                 CPThemeStateDisabled],
 
      [@"weekday-text-color",         A3CPColorCalendarDark],
      [@"weekday-font",               [CPFont boldSystemFontOfSize:11.0]],
 
-     [@"clock-text-color",           [CPColor colorWithCalibratedRed:153.0 / 255.0 green:153.0 / 255.0 blue:153.0 / 255.0 alpha:1.0]],
+     [@"clock-text-color",           [CPColor colorWithCalibratedRed:50/255.0 green:50/255.0 blue:50/255.0 alpha:1]],
      [@"clock-font",                 [CPFont systemFontOfSize:11.0]],
 
      [@"clock-text-color",           [CPColor colorWithCalibratedRed:153.0 / 255.0 green:153.0 / 255.0 blue:153.0 / 255.0 alpha:0.5],    CPThemeStateDisabled],
@@ -3661,7 +3661,7 @@ var themedButtonValues                      = nil,
     ];
 
     [datePicker setDatePickerStyle:CPClockAndCalendarDatePickerStyle];
-    [datePicker setBackgroundColor:[CPColor whiteColor]];
+    [datePicker setBackgroundColor:[CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1]];
     [self registerThemeValues:themeValues forView:datePicker];
 
     return datePicker;
@@ -3683,9 +3683,9 @@ var themedButtonValues                      = nil,
      
      // --- HUD Mappings ---
      // Normal Days: White
-     [@"text-color",            [CPColor whiteColor],               CPThemeStateHUD],
+     [@"text-color",            [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1],               CPThemeStateHUD],
      // Highlighted/Selected Days: Black (since background will be light white/transparent)
-     [@"text-color",            [CPColor blackColor],               [CPThemeStateHUD, CPThemeStateSelected]], 
+     [@"text-color",            [CPColor colorWithRed:90/255.0 green:90/255.0 blue:90/255.0 alpha:1],               [CPThemeStateHUD, CPThemeStateSelected]], 
      [@"text-color",            [CPColor blackColor],               [CPThemeStateHUD, CPThemeStateHighlighted]],
      // Out of Range: Dimmed White
      [@"text-color",            [CPColor colorWithWhite:1 alpha:0.4], [CPThemeStateHUD, CPThemeStateDisabled]],
@@ -3988,7 +3988,7 @@ var themedButtonValues                      = nil,
     hudBezelColor = [CPColor colorWithCSSDictionary:@{
         "-webkit-mask-image": svgCancel,
         "mask-image": svgCancel,
-        "background-color": @"#FFFFFF",
+        "background-color": @"#181818",
         "-webkit-mask-size": "contain",
         "mask-size": "contain",
         "-webkit-mask-repeat": "no-repeat",
@@ -4062,7 +4062,7 @@ var themedButtonValues                      = nil,
 
     // Helper for Consistent Separator Styling
     separatorCSS = function(rightOffset, color) {
-        var sepColor = color || @"rgb(225,225,225)";
+        var sepColor = color || @"rgb(32,32,32)";
         return @{
                     @"background-color": sepColor,
                     @"bottom": @"3px",
@@ -6426,7 +6426,7 @@ var themedButtonValues                      = nil,
 
     hudRightTrackDisabledColor = [CPColor colorWithCSSDictionary:@{
                                                             @"background-color": @"rgba(85, 85, 85, 0.3)",
-                                                            @"border": @"1px solid rgba(0, 0, 0, 0.3)"
+                                                            @"border": @"1px solid rgba(255,255,255,0.3)"
                                                           }],
 
     // Ticked sliders (Down pointing)
@@ -7382,7 +7382,7 @@ var themedButtonValues                      = nil,
         imageGenericFile = nil,
         
         alternatingRowColors = [A3CPColorTableRow, A3CPColorTableAlternateRow],
-        gridColor = [CPColor colorWithHexString:@"dce0e2"],
+        gridColor = [CPColor colorWithHexString:@"202020"],
         sourceListSelectionColor = @{
              CPSourceListGradient: CGGradientCreateWithColorComponents(CGColorSpaceCreateDeviceRGB(), [109.0/255.0, 150.0/255.0, 238.0/255.0, 1.0, 72.0/255.0, 113.0/255.0, 201.0/255.0, 1.0], [0, 1], 2),
              CPSourceListTopLineColor: [CPColor colorWithCalibratedRed:70.0/255.0 green:107.0/255.0 blue:215.0/255.0 alpha:1.0],
@@ -7395,14 +7395,14 @@ var themedButtonValues                      = nil,
     // Alternating Rows: Clear + Very Faint White
     hudAlternatingRowColors = [[CPColor clearColor], [CPColor colorWithWhite:1.0 alpha:0.05]],
 
-    groupRowBackgroundColor = [CPColor colorWithHexString:@"c0c0c0"],
+    groupRowBackgroundColor = [CPColor colorWithHexString:@"282828"],
     hudGroupRowBackgroundColor = [CPColor colorWithWhite:1.0 alpha:0.1],
 
     themedTableViewValues =
     [
      [@"alternating-row-colors",                 alternatingRowColors],
      [@"grid-color",                             gridColor],
-     [@"highlighted-grid-color",                 [CPColor whiteColor]],
+     [@"highlighted-grid-color",                 [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1]],
      [@"group-row-background-color",             groupRowBackgroundColor],
      [@"selection-color",                        @"A3CPColorBorderBlue"],
      [@"unfocused-selection-color",              A3CPColorBorderBlueInactive],
@@ -7412,7 +7412,7 @@ var themedButtonValues                      = nil,
      [@"image-generic-file",                     imageGenericFile],
      [@"default-row-height",                     17.0], 
      [@"header-view-height",                     22],
-     [@"background-color",                       [CPColor whiteColor]],
+     [@"background-color",                       [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1]],
 
      // HUD Images mapping
      [@"sort-image",                             sortImageHUD,           CPThemeStateHUD],
@@ -7438,7 +7438,7 @@ var themedButtonValues                      = nil,
      [@"dropview-on-border-width",               3.0],
      [@"dropview-on-border-radius",              8.0],
      [@"dropview-on-selected-background-color",  [CPColor clearColor]],
-     [@"dropview-on-selected-border-color",      [CPColor whiteColor]],
+     [@"dropview-on-selected-border-color",      [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1]],
      [@"dropview-on-selected-border-width",      2.0],
      [@"dropview-on-selected-border-radius",     8.0],
      [@"dropview-above-border-color",            [CPColor colorWithHexString:@"4886ca"]],
@@ -7772,20 +7772,20 @@ var themedButtonValues                      = nil,
      [@"image-offset",                       imageOffset],
      [@"information-image",                  informationIcon],
      [@"informative-text-alignment",         CPLeftTextAlignment],
-     [@"informative-text-color",             [CPColor blackColor]],
+     [@"informative-text-color",             [CPColor colorWithRed:90/255.0 green:90/255.0 blue:90/255.0 alpha:1]],
      [@"informative-text-font",              informativeFont],
      [@"informative-text-shadow-color",      nil],
      [@"informative-text-shadow-offset",     CGSizeMakeZero()],
      
      [@"message-text-alignment",             CPLeftTextAlignment],
-     [@"message-text-color",                 [CPColor blackColor]],
+     [@"message-text-color",                 [CPColor colorWithRed:90/255.0 green:90/255.0 blue:90/255.0 alpha:1]],
      [@"message-text-font",                  messageFont],
      [@"message-text-shadow-color",          nil],
      [@"message-text-shadow-offset",         CGSizeMakeZero()],
 
      [@"modal-window-button-margin-x",       -18.0],
      [@"modal-window-button-margin-y",       15.0],
-     [@"suppression-button-text-color",      [CPColor blackColor]],
+     [@"suppression-button-text-color",      [CPColor colorWithRed:90/255.0 green:90/255.0 blue:90/255.0 alpha:1]],
      [@"suppression-button-text-font",       suppressionButtonFont],
      [@"suppression-button-text-shadow-color", nil],
      [@"suppression-button-text-shadow-offset", CGSizeMakeZero()],
@@ -8122,7 +8122,7 @@ var themedButtonValues                      = nil,
     } beforeDictionary:nil afterDictionary:arrowCSS(svgArrowDown, @"#FFFFFF")],
 
     miniHudDownDisabledCssColor = [CPColor colorWithCSSDictionary:@{
-        @"background-color": @"rgba(0,0,0,0.1)",
+        @"background-color": @"rgba(255,255,255,0.1)",
         @"border-color": @"rgba(255,255,255,0.1)",
         @"border-style": @"solid",
         @"border-width": @"0px 1px 1px 1px",
@@ -8364,15 +8364,15 @@ var themedButtonValues                      = nil,
     var ruleEditor = [[CPRuleEditor alloc] initWithFrame:CGRectMake(0.0, 0.0, 400.0, 300.0)],
 
     // --- Standard Colors ---
-    backgroundColors = [[CPColor whiteColor], [CPColor colorWithRed:235 / 255 green:239 / 255 blue:252 / 255 alpha:1]],
+    backgroundColors = [[CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1], [CPColor colorWithRed:28/255.0 green:28/255.0 blue:28/255.0 alpha:1]],
 
     // Selection Colors
     selectedActiveRowColor = @"A3CPColorBorderBlue",       // Active (Blue)
     selectedInactiveRowColor = A3CPColorBorderBlueInactive, // Inactive (Light Gray)
 
-    sliceTopBorderColor = [CPColor colorWithWhite:0.9 alpha:1.0],
-    sliceBottomBorderColor = [CPColor colorWithWhite:0.729412 alpha:1.0],
-    sliceLastBottomBorderColor = [CPColor colorWithWhite:0.6 alpha:1.0],
+    sliceTopBorderColor = [CPColor colorWithWhite:30/255.0 alpha:1],
+    sliceBottomBorderColor = [CPColor colorWithWhite:42/255.0 alpha:1],
+    sliceLastBottomBorderColor = [CPColor colorWithWhite:50/255.0 alpha:1],
 
     // Standard Font Color
     fontColor = A3CPColorActiveText,
@@ -8414,7 +8414,7 @@ var themedButtonValues                      = nil,
     buttonAddImageSelected = [CPImage imageWithCSSDictionary:@{
         "-webkit-mask-image": svgPlus,
         "mask-image": svgPlus,
-        "background-color": @"#FFFFFF", // Force White
+        "background-color": @"#181818", // Force White
         "-webkit-mask-size": "contain",
         "mask-size": "contain",
         "-webkit-mask-repeat": "no-repeat",
@@ -8451,7 +8451,7 @@ var themedButtonValues                      = nil,
     buttonRemoveImageHUD = [CPImage imageWithCSSDictionary:@{
         "-webkit-mask-image": svgMinus,
         "mask-image": svgMinus,
-        "background-color": @"#FFFFFF",
+        "background-color": @"#181818",
         "-webkit-mask-size": "contain",
         "mask-size": "contain",
         "-webkit-mask-repeat": "no-repeat",
@@ -8483,7 +8483,7 @@ var themedButtonValues                      = nil,
      [@"font-color",                     fontColor],
      [@"font-color",                     fontColor,                              CPThemeStateSelected],
      // Active Selection (Blue) -> White Text
-     [@"font-color",                     [CPColor whiteColor],                   [CPThemeStateSelected, CPThemeStateFirstResponder]],
+     [@"font-color",                     [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1],                   [CPThemeStateSelected, CPThemeStateFirstResponder]],
 
      // --- Button Icons ---
      // 1. Normal State -> Dark
@@ -8525,10 +8525,10 @@ var themedButtonValues                      = nil,
     // Pure DOM CSS dictionary for Standard Tooltip
     bezelColor =[CPColor colorWithCSSDictionary:@{
         @"background-color": @"#FFFFCA",
-        @"border": @"1px solid #B0B0B0",
+        @"border": @"1px solid #2c2c2c",
         @"border-radius": @"2px",
         @"box-sizing": @"border-box",
-        @"box-shadow": @"0px 1px 3px rgba(0,0,0,0.25)"
+        @"box-shadow": @"0px 1px 3px rgba(0,0,0,0.5)"
     }],
     
     // Pure DOM CSS dictionary for HUD Tooltip
@@ -8549,7 +8549,7 @@ var themedButtonValues                      = nil,
 
          // --- Standard Theme Mappings ---
          [@"bezel-color",        bezelColor],
-         [@"color",             [CPColor blackColor]],
+         [@"color",             [CPColor colorWithRed:90/255.0 green:90/255.0 blue:90/255.0 alpha:1]],
 
          // --- HUD Theme Mappings ---
          [@"bezel-color",        hudBezelColor,         CPThemeStateHUD],
@@ -8655,7 +8655,7 @@ var themedButtonValues                      = nil,
     // HUD Drag-Hover Target
     hudBezelHighlightedColor =[CPColor colorWithCSSDictionary:@{
         @"background-color": @"rgba(0, 0, 0, 0.6)",
-        @"border-color": @"#ffffff",
+        @"border-color": @"#181818",
         @"border-style": @"solid",
         @"border-width": @"1px",
         @"border-radius": @"0px",
@@ -8712,7 +8712,7 @@ var themedButtonValues                      = nil,
             @"border": @"1px solid rgba(255, 255, 255, 0.2)",
             @"border-radius": @"3px",
             @"box-sizing": @"border-box",
-            @"box-shadow": @"inset 0 1px 2px rgba(0,0,0,0.1)"
+            @"box-shadow": @"inset 0 1px 2px rgba(255,255,255,0.1)"
         }],
 
         hudBarColor = [CPColor colorWithCSSDictionary:@{
@@ -8780,7 +8780,7 @@ var themedButtonValues                      = nil,
         // Gradient: White base + diagonal dark stripes (faint)
         hudBarColor = [CPColor colorWithCSSDictionary:@{
             @"background-color": @"rgba(255, 255, 255, 0.8)",
-            @"background-image": @"linear-gradient(45deg, rgba(0, 0, 0, 0.1) 25%, transparent 25%, transparent 50%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.1) 75%, transparent 75%, transparent)",
+            @"background-image": @"linear-gradient(45deg, rgba(0, 0, 0, 0.1) 25%, transparent 25%, transparent 50%, rgba(0, 0, 0, 0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent)",
             @"background-size": @"30px 30px",
             @"border-radius": @"2px",
             @"box-shadow": @"0 0 4px rgba(255, 255, 255, 0.4)",
@@ -8817,8 +8817,8 @@ var themedButtonValues                      = nil,
     [progressBar startAnimation:nil];
 
     // Standard Colors (Grey)
-    var spinnerColor        = [CPColor colorWithHexString:@"888888"],
-        spinnerTrackColor   = [CPColor colorWithHexString:@"e6e6e6"],
+    var spinnerColor        = [CPColor colorWithHexString:@"373737"],
+        spinnerTrackColor   = [CPColor colorWithHexString:@"1E1E1E"],
     
     // HUD Colors (White/Transparent)
         hudSpinnerColor      = [CPColor whiteColor],
@@ -8854,7 +8854,7 @@ var themedButtonValues                      = nil,
     var themeValues =
     [
      // --- Standard Theme ---
-     [@"circular-border-color", [CPColor colorWithHexString:@"A0A0A0"]],
+     [@"circular-border-color", [CPColor colorWithHexString:@"313131"]],
      [@"circular-border-size", 1],
      [@"circular-color",        [CPColor colorWithHexString:@"5982DA"]],
 
@@ -8862,7 +8862,7 @@ var themedButtonValues                      = nil,
      // The border acts as the "track". We make it semi-transparent white.
      [@"circular-border-color", [CPColor colorWithWhite:1.0 alpha:0.2], CPThemeStateHUD],
      // The fill color becomes solid white.
-     [@"circular-color",        [CPColor whiteColor],                   CPThemeStateHUD]
+     [@"circular-color",        [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1],                   CPThemeStateHUD]
      ];
 
     [self registerThemeValues:themeValues forView:progressBar];
@@ -8997,7 +8997,7 @@ var themedButtonValues                      = nil,
 
     // Using CSS box-shadow
     lightColor = [CPColor colorWithCSSDictionary:@{
-        @"box-shadow": @"0 0 5px rgba(0,0,0,0.3)"
+        @"box-shadow": @"0 0 5px rgba(255,255,255,0.3)"
     }],
 
     heavyColor = [CPColor colorWithCSSDictionary:@{
@@ -9049,7 +9049,7 @@ var themedButtonValues                      = nil,
     imageResizeHUD = [CPImage imageWithCSSDictionary:@{
         "-webkit-mask-image": svgDoubleArrow, 
         "mask-image": svgDoubleArrow,
-        "background-color": @"#FFFFFF",
+        "background-color": @"#181818",
         "-webkit-mask-size": "contain",
         "mask-size": "contain",
         "-webkit-mask-repeat": "no-repeat",
@@ -9122,7 +9122,7 @@ var themedButtonValues                      = nil,
 
     sheetShadow = [CPColor colorWithCSSDictionary:@{
                                                     @"background-color":    A3ColorBackground,
-                                                    @"background-image":    @"linear-gradient(to bottom, rgba(216,216,216,1), rgba(216,216,216,0))"
+                                                    @"background-image":    @"linear-gradient(to bottom, rgb(34,34,34), rgba(216,216,216,0))"
                                                     }],
 
     resizeIndicator = [CPImage imageWithCSSDictionary:@{
@@ -9136,7 +9136,7 @@ var themedButtonValues                      = nil,
     [
      [@"shadow-inset",                   CGInsetMake(0, 0, 0, 0)],
      [@"shadow-distance",                5],
-     [@"window-shadow-color",            @"0px 5px 10px 0px rgba(0, 0, 0, 0.25)"],
+     [@"window-shadow-color",            @"0px 5px 10px 0px rgba(0,0,0,0.5)"],
      [@"resize-indicator",               resizeIndicator],
      [@"attached-sheet-shadow-color",    sheetShadow,           CPThemeStateNormal],
      [@"shadow-height",                  5],
@@ -9185,10 +9185,10 @@ var themedButtonValues                      = nil,
      [@"close-active-image",         closeActiveImage],
      [@"bezel-color",                HUDBezelColor],
      [@"title-font",                 [CPFont systemFontOfSize:14]],
-     [@"title-text-color",           [CPColor colorWithWhite:255.0 / 255.0 alpha:1]],
-     [@"title-text-color",           [CPColor colorWithWhite:255.0 / 255.0 alpha:1], CPThemeStateKeyWindow],
-     [@"title-text-color",           [CPColor colorWithWhite:255.0 / 255.0 alpha:1], CPThemeStateMainWindow],
-     [@"title-text-shadow-color",    [CPColor blackColor]],
+     [@"title-text-color",           [CPColor colorWithWhite:24/255.0 alpha:1]],
+     [@"title-text-color",           [CPColor colorWithWhite:24/255.0 alpha:1], CPThemeStateKeyWindow],
+     [@"title-text-color",           [CPColor colorWithWhite:24/255.0 alpha:1], CPThemeStateMainWindow],
+     [@"title-text-shadow-color",    [CPColor colorWithRed:90/255.0 green:90/255.0 blue:90/255.0 alpha:1]],
      [@"title-text-shadow-offset",   CGSizeMake(0.0, 1.0)],
      [@"title-alignment",            CPCenterTextAlignment],
      [@"title-line-break-mode",      CPLineBreakByTruncatingTail],
@@ -9384,7 +9384,7 @@ var themedButtonValues                      = nil,
 
     var themeValues = [
         [@"bezel-color", bezelColor],
-        [@"body-color", [CPColor whiteColor]],
+        [@"body-color", [CPColor colorWithRed:24/255.0 green:24/255.0 blue:24/255.0 alpha:1]],
         [@"shadow-height", 0.0],
         [@"title-bar-height", 0.0]
     ];
@@ -9841,9 +9841,8 @@ var themedButtonValues                      = nil,
     gradient = CGGradientCreateWithColorComponents(
                                                    CGColorSpaceCreateDeviceRGB(),
                                                    [
-                                                    (254.0 / 255), (254.0 / 255), (254.0 / 255), 0.93,
-                                                    (241.0 / 255), (241.0 / 255), (241.0 / 255), 0.93
-                                                    ],
+                (24.0 / 255), (24.0 / 255), (24.0 / 255), 0.93,
+                (28.0 / 255), (28.0 / 255), (28.0 / 255), 0.93],
                                                    [0, 1],
                                                    2
                                                    ),
@@ -9857,7 +9856,7 @@ var themedButtonValues                      = nil,
                                                       [0, 1],
                                                       2),
 
-    strokeColor = [CPColor colorWithHexString:@"B8B8B8"],
+    strokeColor = [CPColor colorWithHexString:@"060606"],
     strokeColorHUD = [CPColor colorWithHexString:@"222222"],
 
     themeValues =
