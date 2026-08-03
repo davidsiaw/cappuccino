@@ -9404,6 +9404,11 @@ var themedButtonValues                      = nil,
         @"border-bottom": @"1px solid " + A3ColorBorderLight
     }],
 
+    // Standard Theme Window Background
+    bezelColor = [CPColor colorWithCSSDictionary:@{
+        @"background-color": A3ColorBackground
+    }],
+
     // HUD Theme Window Background (Dark/Translucent)
     hudBezelColor = [CPColor colorWithCSSDictionary:@{
         @"background-color": @"rgba(0, 0, 0, 0.85)",
@@ -9421,6 +9426,7 @@ var themedButtonValues                      = nil,
     themeValues =
     [
      // Standard
+     [@"bezel-color",              bezelColor],
      [@"toolbar-background-color", toolbarBackgroundColor],
 
      // HUD Overrides

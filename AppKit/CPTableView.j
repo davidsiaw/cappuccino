@@ -596,13 +596,27 @@ CPTableViewFirstColumnOnlyAutoresizingStyle = 5;
 - (void)setThemeState:(CPThemeState)aState
 {
     [super setThemeState:aState];
-    [self setBackgroundColor:[self hasThemeState:CPThemeStateHUD] ? [CPColor clearColor] : [CPColor whiteColor]];
+    [self _updateBackgroundColorForThemeState];
 }
 
 - (void)unsetThemeState:(CPThemeState)aState
 {
     [super unsetThemeState:aState];
-    [self setBackgroundColor:[self hasThemeState:CPThemeStateHUD] ? [CPColor clearColor] : [CPColor whiteColor]];
+    [self _updateBackgroundColorForThemeState];
+}
+
+/*!
+    @ignore
+    Refresh the background colour after a theme-state change.
+*/
+- (void)_updateBackgroundColorForThemeState
+{
+    var color = [self currentValueForThemeAttribute:@"background-color"];
+
+    if (!color)
+        color = [self hasThemeState:CPThemeStateHUD] ? [CPColor clearColor] : [CPColor whiteColor];
+
+    [self setBackgroundColor:color];
 }
 
 - (void)_initSubclass

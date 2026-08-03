@@ -55,6 +55,16 @@
     return self;
 }
 
+- (void)layoutSubviews
+{
+    [super layoutSubviews];
+
+    var bezelColor = [self currentValueForThemeAttribute:@"bezel-color"];
+
+    if (bezelColor)
+        [self setBackgroundColor:bezelColor];
+}
+
 - (void)setShowsResizeIndicator:(BOOL)shouldShowResizeIndicator
 {
     // We don't ever want to show the resize indicator.
